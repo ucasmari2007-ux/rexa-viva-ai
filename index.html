@@ -733,7 +733,7 @@ footer{color:#B9D2F2}
     </div>
     <p id="setupStatus"></p>
   </section>
-  <footer>Rexa Viva AI · Tamil-English AI Viva Examiner · Voice v18</footer>
+  <footer>Rexa Viva AI · Tamil-English AI Viva Examiner · Voice v19</footer>
 </div>
 
 <!-- Live call -->
@@ -1102,7 +1102,7 @@ function speakOnline(text,done,seq,tl){
     const part=chunks[i++];
     const audio=new Audio("https://translate.google.com/translate_tts?ie=UTF-8&tl="+tl+"&client=tw-ob&q="
       +encodeURIComponent(part));
-    tamilAudio=audio;audio.volume=1;audio.muted=false;
+    tamilAudio=audio;audio.referrerPolicy="no-referrer";audio.volume=1;audio.muted=false;
     let doneChunk=false,played=false;
     const once=()=>{if(doneChunk)return;doneChunk=true;next();};
     audio.onplay=()=>{played=true;setState("speaking");};
