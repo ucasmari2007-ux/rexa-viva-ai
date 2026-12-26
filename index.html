@@ -733,7 +733,7 @@ footer{color:#B9D2F2}
     </div>
     <p id="setupStatus"></p>
   </section>
-  <footer>Rexa Viva AI · Tamil-English AI Viva Examiner · Voice v19</footer>
+  <footer>Rexa Viva AI · Tamil-English AI Viva Examiner · Voice v20</footer>
 </div>
 
 <!-- Live call -->
@@ -1100,8 +1100,8 @@ function speakOnline(text,done,seq,tl){
     if(seq!==speakSeq)return;
     if(i>=chunks.length){finish();return;}
     const part=chunks[i++];
-    const audio=new Audio("https://translate.google.com/translate_tts?ie=UTF-8&tl="+tl+"&client=tw-ob&q="
-      +encodeURIComponent(part));
+    const audio=new Audio("https://translate.googleapis.com/translate_tts?ie=UTF-8&tl="+tl+"&client=gtx&q="
+      +encodeURIComponent(part)+"&x="+Date.now());
     tamilAudio=audio;audio.referrerPolicy="no-referrer";audio.volume=1;audio.muted=false;
     let doneChunk=false,played=false;
     const once=()=>{if(doneChunk)return;doneChunk=true;next();};
